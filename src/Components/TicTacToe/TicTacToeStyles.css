@@ -1,0 +1,130 @@
+.container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    pad: 20px;
+    min-height: 100vh;
+    background-color: #121212;
+
+}
+
+.title{
+    margin-top: 40px;
+    color: whitesmoke;
+    font-size: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap; /* allows wrapping on small screens */
+
+    span{
+        color: #26ffcb;
+        padding-left: 15px;
+    }
+
+    img{
+        height: 50px;
+        margin-left: 10px;
+    }
+}
+
+.board{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 30px auto;
+    width: 500px;
+    max-width: 90vw; /* Responsive for small screens*/
+}
+
+.boxes{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 160px;
+    background: #1f3540;
+    border: 4px solid #0f1b21;
+    border-radius: 12px;
+    cursor: pointer;
+
+    img{
+        width: 70%; /* responsive */
+        opacity: 0;
+        transform: scale(0.5) rotate(-15deg);
+        animation: appear 0.3s forwards;
+    }
+}
+.boxes:hover{
+    transform: scale(1.05);
+    background: #2a3a48;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.reset{
+    width: 240px;
+    height: 100px;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    border-radius: 50px;
+    background: #1f3540;
+    font-size: 30px;
+    color: #26ffcb;
+    margin-top: 30px;
+    margin-bottom: 50px;
+    font-weight: 400;
+}
+.reset:hover{
+    background: #26ffcb;
+    color: #1f3540;
+    transform: scale(1.05);
+    transition: all 0.2s ease;
+}
+@keyframes appear{
+    to{
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* tablets */
+@media (max-width: 768){
+    .title{
+        font-size: 40px;
+    }
+    .board{
+        width: 350px;
+    }
+    .boxes{
+        height: 110px;
+    }
+    .reset{
+        width: 200px;
+        height: 80px;
+        font-size: 24px;
+    }
+}
+
+/* mobiles */
+@media (max-width: 480px){
+    .title{
+        font-size: 30px;
+    }
+    .board{
+        width: 300px;
+    }
+    .boxes{
+        width: 90px;
+
+        img{
+            width: 65%;
+        }
+    }
+
+    .reset{
+        width: 180px;
+        height: 70PX;
+        font-size: 22px;
+    }
+}
